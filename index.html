@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang=es>
+<head>
+<meta charset=UTF-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>FinanceDFRC | visor seguro</title>
+<style>*{margin:0;padding:0;box-sizing:border-box}body,html{width:100%;height:100%;overflow:hidden;background:#000;color:#0f0;font-family:"Courier New",monospace}.iframe-container{display:none;position:relative;width:100%;height:100vh}.iframe-container iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none}.no-extension{display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;height:100vh;text-align:center;padding:20px}.no-extension h2{color:#00f2ff;text-shadow:0 0 3px #00f2ff;margin-bottom:10px;font-size:1.4rem}.no-extension p{color:#ccc;font-size:1rem;margin-bottom:15px}.no-extension small{color:#666;font-size:.8rem}</style>
+</head>
+<body>
+<div id=iframeContainer class=iframe-container>
+<iframe src=https://rememoracol.com/calendario3 frameborder=0 allowfullscreen>
+</iframe>
+</div>
+<div id=noExtension class=no-extension>
+<h2>FinanceDFRC — Acceso requerido</h2>
+<p>Esta página solo se muestra mediante la extensión </p>
+<p>de <strong>FinanceDFRC</strong>.</p>
+<small>Sin la extensión, el visor no se carga.</small>
+</div>
+<script>function showIframe(){document.getElementById("iframeContainer").style.display="block",document.getElementById("noExtension").style.display="none"}const timeoutId=setTimeout((()=>{}),3e3);window.addEventListener("message",(function(e){e.data&&"FinanceDFRC"===e.data.source&&"FinanceDFRC_is_active"===e.data.action&&(clearTimeout(timeoutId),showIframe())})),window.dispatchEvent(new CustomEvent("requestFinanceDFRC",{detail:"ping"})),window.postMessage({source:"FinanceDFRC_Page",action:"verify_extension"},"*")</script>
+</body>
+</html>
